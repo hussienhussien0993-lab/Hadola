@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mi amor 💙</title>
+  <style>
+    :root {
+      --navy: #0f2544;
+      --navy-light: #1a3a68;
+      --sky: #38bdf8;
+      --mauve: #9d7fe8;
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --text-main: #0f2544;
+      --text-muted: #4b6180;
+      --border: rgba(15, 37, 68, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(160deg, #bae6fd 0%, #e0d4fc 52%, #c7e2ff 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+
+    /* Fullscreen Login Lock */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, #0f2544 0%, #1a3a68 55%, #3b2d6b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+
+    .lock-screen.hidden {
+      display: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 340px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 26px;
+      padding: 32px 22px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .lock-card h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      direction: ltr;
+    }
+
+    .lock-card p {
+      font-size: 0.9rem;
+      color: #dbeafe;
+      margin-bottom: 20px;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--navy);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    .lock-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--sky), var(--mauve));
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lock-error {
+      color: #fecaca;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* Main App */
+    .app {
+      width: 100%;
+      max-width: 420px;
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .app.visible {
+      display: flex;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding-top: 6px;
+    }
+
+    .header h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--navy);
+      direction: ltr;
+    }
+
+    .header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    /* Live Counter Card */
+    .counter-card {
+      background: linear-gradient(145deg, var(--navy), var(--navy-light));
+      border-radius: 24px;
+      padding: 22px 16px;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 14px 32px rgba(15, 37, 68, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .counter-title {
+      font-size: 0.88rem;
+      color: #bae6fd;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(186, 230, 253, 0.25);
+      border-radius: 16px;
+      padding: 12px 6px;
+      backdrop-filter: blur(6px);
+    }
+
+    .time-box .num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-box .label {
+      font-size: 0.72rem;
+      color: #ddd6fe;
+      margin-top: 4px;
+      display: block;
+      font-weight: 500;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    /* Hadeel's Favorites Grid */
+    .favs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .fav-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 18px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(15, 37, 68, 0.06);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .fav-card.full-width {
+      grid-column: span 2;
+    }
+
+    .fav-icon {
+      font-size: 1.45rem;
+      margin-bottom: 2px;
+    }
+
+    .fav-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .fav-value {
+      font-size: 0.96rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    /* Open When Cards */
+    .open-when-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .open-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(157, 127, 232, 0.22));
+      border: 1px solid rgba(15, 37, 68, 0.10);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .open-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    .open-card-body {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(15, 37, 68, 0.15);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      line-height: 1.75;
+      white-space: pre-line;
+    }
+
+    .open-card.open .open-card-body {
+      display: block;
+    }
+
+    .lock-icon {
+      font-size: 0.95rem;
+      color: #6d28d9;
+    }
+
+    /* Unlock Form */
+    .unlock-box {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .unlock-input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 37, 68, 0.18);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--navy);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .unlock-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--sky), var(--mauve));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .unlock-error {
+      color: #dc2626;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      display: none;
+      font-weight: 600;
+    }
+
+    /* Two Square Tiles: Places & Notes */
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .tile-btn {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 12px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 37, 68, 0.08);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tile-btn:active {
+      transform: scale(0.97);
+    }
+
+    .tile-btn.active {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .tile-btn .tile-icon {
+      font-size: 1.6rem;
+    }
+
+    .tile-btn .tile-name {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .tile-btn .tile-count {
+      font-size: 0.78rem;
+      color: var(--mauve);
+      font-weight: 600;
+    }
+
+    .tile-btn.active .tile-count {
+      color: #bae6fd;
+    }
+
+    /* Active Panel Container */
+    .panel-area {
+      margin-top: 14px;
+    }
+
+    /* Pretty Places Grid (Compact Chips/Cards) */
+    .places-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .place-chip {
+      background: var(--card-bg);
+      border: 1px solid rgba(157, 127, 232, 0.30);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy);
+      box-shadow: 0 5px 14px rgba(15, 37, 68, 0.07);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+    }
+
+    .place-chip .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sky), var(--mauve));
+      display: inline-block;
+    }
+
+    /* Notes List */
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      line-height: 1.75;
+      font-size: 0.95rem;
+      position: relative;
+      box-shadow: 0 6px 18px rgba(15, 37, 68, 0.06);
+      backdrop-filter: blur(8px);
+    }
+
+    .item-card::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 14px;
+      bottom: 14px;
+      width: 4px;
+      background: linear-gradient(180deg, var(--sky), var(--mauve));
+      border-radius: 4px;
+    }
+
+    .item-date {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--mauve);
+      margin-bottom: 6px;
+    }
+
+    .item-text {
+      color: var(--text-main);
+      font-weight: 500;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Lock Screen -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <h2>Mi amor 💙</h2>
+      <p>أدخلي كلمة السر للدخول</p>
+      <input class="lock-input" id="appPassInput" type="text" inputmode="numeric" placeholder="••••" />
+      <button class="lock-btn" onclick="unlockApp()">دخول</button>
+      <div class="lock-error" id="appPassError">كلمة السر غير صحيحة</div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div class="app" id="mainApp">
+    <div class="header">
+      <h1>Mi amor 💙</h1>
+      <p>مساحتنا الخاصة الصغيرة</p>
+    </div>
+
+    <!-- Live Counter -->
+    <div class="counter-card">
+      <div class="counter-title">منذ أول يوم التقينا فيه</div>
+      <div class="counter-grid">
+        <div class="time-box">
+          <span class="num" id="days">0</span>
+          <span class="label">يوم</span>
+        </div>
+        <div class="time-box">
+          <span class="num" id="hours">00</span>
+          <span class="label">ساعة</span>
+        </div>
+        <div class="time-box">
+          <span class="num" id="minutes">00</span>
+          <span class="label">دقيقة</span>
+        </div>
+        <div class="time-box">
+          <span class="num" id="seconds">00</span>
+          <span class="label">ثانية</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hadeel's Favorites Section -->
+    <div>
+      <div class="section-title">
+        <span>الشغلات يلي بتحبا هدولا</span>
+      </div>
+      <div class="favs-grid" id="favsGrid"></div>
+    </div>
+
+    <!-- Open When Section (Password Protected) -->
+    <div>
+      <div class="section-title">
+        <span>افتحيها لمّا :</span>
+      </div>
+      <div class="open-when-grid" id="openWhenList"></div>
+    </div>
+
+    <!-- Bottom Two Squares: Places (Right) & Notes (Left) -->
+    <div>
+      <div class="tiles-grid">
+        <button class="tile-btn active" id="tab-places" onclick="switchTab('places')">
+          <span class="tile-icon">📍</span>
+          <span class="tile-name">الأماكن</span>
+          <span class="tile-count" id="placesCount"></span>
+        </button>
+
+        <button class="tile-btn" id="tab-notes" onclick="switchTab('notes')">
+          <span class="tile-icon">📝</span>
+          <span class="tile-name">ملاحظات</span>
+          <span class="tile-count" id="notesCount"></span>
+        </button>
+      </div>
+
+      <div class="panel-area" id="panelContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================
+    //  منطقة التعديل السهل (عدّل هنا فقط)
+    // =========================================
+
+    // 0. كلمة السر الرئيسية للدخول إلى الصفحة
+    const APP_PASSWORD = "2112";
+
+    // 1. تاريخ وساعة البداية (21/12/2025 الساعة 11:00 صباحاً)
+    const START_DATE = "2025-12-21T11:00:00";
+
+    // 2. الشغلات يلي بتحبا هدولا
+    const FAVORITES = [
+      { icon: "🩵", label: "اللون المفضل", value: "لون السما" },
+      { icon: "🍔", label: "الأكلة المفضلة", value: "البرجر" },
+      { icon: "☕", label: "المكان المفضل", value: "قهوة دارينا" },
+      { icon: "🎵", label: "الأغنية المفضلة", value: "لماح" },
+      { icon: "💙", label: "اسمها المفضل", value: "هدولي", fullWidth: true }
+    ];
+
+    // 3. بطاقات "افتحيها لمّا :" (لكل بطاقة كلمة سر خاصة بها في pass)
+    const OPEN_WHEN = [
+      {
+        title: "تكوني كتير مشتاقتيلي",
+        pass: "2025",
+        message: "انتي ما بتعرفي شو بيعنيلي لما تدقيلي وقت بكون مشغول او عم ادرس او حتى نايم لتقليلي بس اشتقتلك\nهي بتعنيلي شي كتير كبير وشي كتير حلو\nبدي ياكي تعرفي اني كمان رح كون مشتقلك ورح كون عم فكر فيكي يا هدولي بهي اللحظة يلي فتحتي فيها هي البطاقة ❤️"
+      },
+      {
+        title: "تكوني مزعوجة",
+        pass: "2022",
+        message: "صاحبة الوجه الحلو بكل الاوقات انتي\nعندك ضحكة لازم ما تروح من وجهك يا حبيبي\nشو ماكان صاير وشو ماكان في.. ما بصير يأثر على ضحكتك وتروح من وجهك\nانتي حبيبي الحلو يلي ما بصير يكون مزعوج ابدا\nبهي اللحظة شيلي الهاتف ودقيلي ورح كون جنبك وحدك انا اي ❤️"
+      },
+      {
+        title: "تكوني تعبانة",
+        pass: "2000",
+        message: "اول شي سلامة قلبك يا روحي انتي ❤️\nانتي حدا لازم يكون قوي وما يتعب بسهولة\nانا بس شوفك تعبانة بتعب يا هدولا وبس شوفك دبلانة بضيع\nبحب ضحكتك وبحب صوتك وبحب طاقتك\nبعدين ما بتتذكري شو كنت قلك دائماً ؟\nمين جنيتي الصغيرة يلي بحب طاقتها على طول ❤️\nصحصحي يا حبيبي وخلي وجهك مرتاح وانا حدك على طول اي ❤️"
+      },
+      {
+        title: "نكون متقاتلين",
+        pass: "3555",
+        message: "ما بعرف شو السبب يلي بدو يكون صاير لحتى فتحتي هي البطاقة يا حبيبي\nوما بعرف اذا اساسا عم تخليني قلك حبيبي لانك بالعادة متل الجنية بتقليلي ... لا تقوووول حبيبي 🤣\nالمهم هلق\nانو نحنا منتقاتل اي...ومننتف بعض اي .. بس لا يعني انو منكره بعض\nتخيلي هي المشكلة هيي غيمة بالسما .. طيب رح تضل كل العمر ؟ أكيد لا يا حبيبي\nرح نتصالح اكيد ونرجع متل قبل واحسن\nبس حطي ببالك انو لو تقاتلنا..مارح يتغير حبي الك لو شو ما صار ❤️"
+      },
+      {
+        title: "جوعانة",
+        pass: "9265",
+        message: "اااخ يا ام كرش انتي.. حتى وانتي جوعانة عندك فضول تعرفي شو هون مكتوب 😂\nهون مافي شي محرز ف لهيك قومي وبلا قلة مروة\nعبيلي هالبطون وحكيني يلا ناطرك 💋"
+      }
+    ];
+
+    // 4. قائمة أسماء الأماكن
+    const PLACES = [
+      "فهيم",
+      "بشير",
+      "قهوة دارينا",
+      "لحن",
+      "24",
+      "منشية",
+      "مسايا",
+      "نيسان",
+      "سندباد",
+      "شيف مان",
+      "بيغ بايت"
+    ];
+
+    // 5. قائمة الملاحظات
+    const NOTES = [
+      {
+        date: "أول رسالة بعد أول مشوار",
+        text: "وبحبك كتير"
+      },
+      {
+        date: "أرقامنا سوا",
+        text: "أكتر من 40 لقاء\nأكتر من 800 صورة\nأكتر من 40 فيديو\nأكتر من 1500 ساعة فيديو\nأكتر من 1000 دقيقة اتصال"
+      }
+    ];
+
+    // =========================================
+    //  كود التشغيل (لا داعي لتعديله)
+    // =========================================
+    function normalizeDigits(str) {
+      return String(str)
+        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+        .replace(/\s+/g, "")
+        .trim();
+    }
+
+    function unlockApp() {
+      const input = document.getElementById("appPassInput");
+      const error = document.getElementById("appPassError");
+      if (normalizeDigits(input.value) === normalizeDigits(APP_PASSWORD)) {
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("mainApp").classList.add("visible");
+      } else {
+        error.style.display = "block";
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    document.getElementById("appPassInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") unlockApp();
+    });
+
+    function updateCounter() {
+      const start = new Date(START_DATE).getTime();
+      const now = Date.now();
+      const diff = Math.max(0, now - start);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    function renderFavorites() {
+      const container = document.getElementById("favsGrid");
+      container.innerHTML = FAVORITES.map(fav => `
+        <div class="fav-card ${fav.fullWidth ? 'full-width' : ''}">
+          <span class="fav-icon">${fav.icon}</span>
+          <span class="fav-label">${fav.label}</span>
+          <span class="fav-value">${fav.value}</span>
+        </div>
+      `).join("");
+    }
+
+    function toggleCard(index) {
+      const card = document.getElementById(`open-card-${index}`);
+      card.classList.toggle("open");
+    }
+
+    function checkPass(index) {
+      const input = document.getElementById(`pass-input-${index}`);
+      const error = document.getElementById(`pass-error-${index}`);
+      const body = document.getElementById(`open-body-${index}`);
+      const icon = document.getElementById(`lock-icon-${index}`);
+
+      if (normalizeDigits(input.value) === normalizeDigits(OPEN_WHEN[index].pass)) {
+        icon.textContent = "🔓";
+        body.innerHTML = OPEN_WHEN[index].message;
+      } else {
+        error.style.display = "block";
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    function renderOpenWhen() {
+      const container = document.getElementById("openWhenList");
+      container.innerHTML = OPEN_WHEN.map((item, idx) => `
+        <div class="open-card" id="open-card-${idx}">
+          <div class="open-card-header" onclick="toggleCard(${idx})">
+            <span>${item.title}</span>
+            <span class="lock-icon" id="lock-icon-${idx}">🔒</span>
+          </div>
+          <div class="open-card-body" id="open-body-${idx}">
+            <div class="unlock-box">
+              <input class="unlock-input" id="pass-input-${idx}" type="text" inputmode="numeric" placeholder="أدخلي كلمة السر..." />
+              <button class="unlock-btn" onclick="checkPass(${idx})">فتح</button>
+            </div>
+            <div class="unlock-error" id="pass-error-${idx}">كلمة السر غير صحيحة، حاولي مرة تانية</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function switchTab(tab) {
+      const placesBtn = document.getElementById("tab-places");
+      const notesBtn = document.getElementById("tab-notes");
+      const container = document.getElementById("panelContent");
+
+      if (tab === "places") {
+        placesBtn.classList.add("active");
+        notesBtn.classList.remove("active");
+        container.innerHTML = `
+          <div class="places-grid">
+            ${PLACES.map(place => `
+              <div class="place-chip">
+                <span class="dot"></span>
+                <span>${place}</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        notesBtn.classList.add("active");
+        placesBtn.classList.remove("active");
+        container.innerHTML = `
+          <div class="notes-list">
+            ${NOTES.map(note => `
+              <div class="item-card">
+                <span class="item-date">${note.date}</span>
+                <div class="item-text">${note.text}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("placesCount").textContent = `${PLACES.length} أماكن`;
+    document.getElementById("notesCount").textContent = `${NOTES.length} رسائل`;
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+    renderFavorites();
+    renderOpenWhen();
+    switchTab("places");
+  </script>
+</body>
+</html>
