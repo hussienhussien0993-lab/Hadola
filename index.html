@@ -191,6 +191,46 @@
       font-weight: 500;
     }
 
+    /* Anniversary Progress Bar */
+    .anniversary-progress {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: right;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #bae6fd;
+      margin-bottom: 7px;
+      font-weight: 600;
+    }
+
+    .progress-percent {
+      color: #ffffff;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sky), var(--mauve));
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
     /* Section Title */
     .section-title {
       font-size: 1.05rem;
@@ -201,6 +241,180 @@
       justify-content: space-between;
       margin-bottom: 10px;
       padding: 0 4px;
+    }
+
+    /* Token Boxes Strip */
+    .tokens-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 22px;
+      padding: 16px 14px;
+      box-shadow: 0 8px 22px rgba(15, 37, 68, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .tokens-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .tokens-balance {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tokens-badge {
+      background: linear-gradient(135deg, var(--sky), var(--mauve));
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tokens-track {
+      width: 100%;
+      height: 9px;
+      background: rgba(15, 37, 68, 0.10);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .tokens-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sky), var(--mauve));
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .boxes-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .boxes-strip::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .boxes-strip::-webkit-scrollbar-thumb {
+      background: rgba(157, 127, 232, 0.45);
+      border-radius: 999px;
+    }
+
+    .chest-btn {
+      flex: 0 0 92px;
+      scroll-snap-align: start;
+      background: linear-gradient(145deg, #ffffff, #f0f9ff);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 12px 6px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: transform 0.15s ease, opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .chest-btn:active {
+      transform: scale(0.95);
+    }
+
+    .chest-btn .chest-icon {
+      font-size: 1.55rem;
+    }
+
+    .chest-btn .chest-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .chest-btn .chest-date {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--mauve);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chest-btn .chest-val {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chest-btn.locked-date {
+      background: rgba(241, 245, 249, 0.85);
+      border-color: rgba(15, 37, 68, 0.12);
+      opacity: 0.72;
+    }
+
+    .chest-btn.claimed {
+      background: rgba(224, 242, 254, 0.75);
+      border-color: rgba(15, 37, 68, 0.15);
+      opacity: 0.78;
+    }
+
+    .chest-btn.diamond {
+      flex: 0 0 110px;
+      background: linear-gradient(145deg, #0f2544, #3b2d6b);
+      border: 1.5px solid #38bdf8;
+      color: #ffffff;
+    }
+
+    .chest-btn.diamond .chest-title {
+      color: #bae6fd;
+    }
+
+    .chest-btn.diamond .chest-date {
+      color: #ddd6fe;
+    }
+
+    .chest-btn.diamond .chest-val {
+      color: #ffffff;
+    }
+
+    .chest-btn.diamond.locked {
+      opacity: 0.72;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .chest-btn.diamond.unlocked {
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+      border-color: #7dd3fc;
+    }
+
+    .chest-msg {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--navy);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .chest-msg.diamond-win {
+      background: linear-gradient(135deg, rgba(15, 37, 68, 0.94), rgba(59, 45, 107, 0.94));
+      color: #ffffff;
+      border: 1px solid var(--sky);
     }
 
     /* Hadeel's Favorites Grid */
@@ -222,6 +436,17 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    a.fav-card:active {
+      transform: scale(0.97);
+    }
+
+    a.fav-card:hover {
+      border-color: var(--mauve);
     }
 
     .fav-card.full-width {
@@ -243,6 +468,13 @@
       font-size: 0.96rem;
       color: var(--navy);
       font-weight: 800;
+    }
+
+    .fav-link-hint {
+      font-size: 0.7rem;
+      color: #6d28d9;
+      font-weight: 700;
+      margin-top: 2px;
     }
 
     /* Open When Cards */
@@ -326,18 +558,18 @@
       font-weight: 600;
     }
 
-    /* Two Square Tiles: Places & Notes */
+    /* Three Square Tiles: Places, Notes & Outings */
     .tiles-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
     }
 
     .tile-btn {
       background: var(--card-bg);
       border: 1.5px solid var(--border);
       border-radius: 20px;
-      padding: 20px 12px;
+      padding: 16px 8px;
       text-align: center;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(15, 37, 68, 0.08);
@@ -345,7 +577,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .tile-btn:active {
@@ -359,16 +591,16 @@
     }
 
     .tile-btn .tile-icon {
-      font-size: 1.6rem;
+      font-size: 1.5rem;
     }
 
     .tile-btn .tile-name {
-      font-size: 1rem;
+      font-size: 0.92rem;
       font-weight: 800;
     }
 
     .tile-btn .tile-count {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: var(--mauve);
       font-weight: 600;
     }
@@ -413,7 +645,7 @@
       display: inline-block;
     }
 
-    /* Notes List */
+    /* Notes & Outings List */
     .notes-list {
       display: flex;
       flex-direction: column;
@@ -455,6 +687,53 @@
       color: var(--text-main);
       font-weight: 500;
       white-space: pre-line;
+    }
+
+    .item-place {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy-light);
+      background: rgba(56, 189, 248, 0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Pagination Controls for Outings */
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 12px rgba(15, 37, 68, 0.05);
+    }
+
+    .page-btn {
+      background: linear-gradient(135deg, var(--sky), var(--mauve));
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page-btn:disabled {
+      background: #cbd5e1;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .page-info {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
     }
   </style>
 </head>
@@ -499,6 +778,35 @@
           <span class="label">ثانية</span>
         </div>
       </div>
+
+      <!-- Anniversary Progress Bar -->
+      <div class="anniversary-progress">
+        <div class="progress-meta">
+          <span id="anniversaryLabel">باقي 0 يوم للذكرى السنوية القادمة</span>
+          <span class="progress-percent" id="anniversaryPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="anniversaryFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly Token Chests Strip (21/1/2027 to 21/12/2027 = 10,000 Tokens + Diamond Box) -->
+    <div>
+      <div class="section-title">
+        <span>صناديق التوكينز 🎁</span>
+      </div>
+      <div class="tokens-card">
+        <div class="tokens-header">
+          <span class="tokens-balance" id="tokensBalance">رصيدك: 0 / 10,000</span>
+          <span class="tokens-badge" id="tokensPercent">0%</span>
+        </div>
+        <div class="tokens-track">
+          <div class="tokens-fill" id="tokensFill"></div>
+        </div>
+        <div class="boxes-strip" id="boxesStrip"></div>
+        <div class="chest-msg" id="chestMsg"></div>
+      </div>
     </div>
 
     <!-- Hadeel's Favorites Section -->
@@ -517,7 +825,7 @@
       <div class="open-when-grid" id="openWhenList"></div>
     </div>
 
-    <!-- Bottom Two Squares: Places (Right) & Notes (Left) -->
+    <!-- Bottom Three Squares: Places, Notes & Outings -->
     <div>
       <div class="tiles-grid">
         <button class="tile-btn active" id="tab-places" onclick="switchTab('places')">
@@ -530,6 +838,12 @@
           <span class="tile-icon">📝</span>
           <span class="tile-name">ملاحظات</span>
           <span class="tile-count" id="notesCount"></span>
+        </button>
+
+        <button class="tile-btn" id="tab-outings" onclick="switchTab('outings')">
+          <span class="tile-icon">🚶‍♂️</span>
+          <span class="tile-name">مشاويرنا</span>
+          <span class="tile-count" id="outingsCount"></span>
         </button>
       </div>
 
@@ -548,16 +862,39 @@
     // 1. تاريخ وساعة البداية (21/12/2025 الساعة 11:00 صباحاً)
     const START_DATE = "2025-12-21T11:00:00";
 
-    // 2. الشغلات يلي بتحبا هدولا
+    // 2. صناديق التوكينز الشهرية (كل 21 من الشهر لمدة سنة، المجموع = 10,000 توكينز)
+    const TOKEN_BOXES = [
+      { id: 1, title: "صندوق 1", date: "2027-01-21", labelDate: "21/1/2027", tokens: 500 },
+      { id: 2, title: "صندوق 2", date: "2027-02-21", labelDate: "21/2/2027", tokens: 550 },
+      { id: 3, title: "صندوق 3", date: "2027-03-21", labelDate: "21/3/2027", tokens: 600 },
+      { id: 4, title: "صندوق 4", date: "2027-04-21", labelDate: "21/4/2027", tokens: 650 },
+      { id: 5, title: "صندوق 5", date: "2027-05-21", labelDate: "21/5/2027", tokens: 700 },
+      { id: 6, title: "صندوق 6", date: "2027-06-21", labelDate: "21/6/2027", tokens: 750 },
+      { id: 7, title: "صندوق 7", date: "2027-07-21", labelDate: "21/7/2027", tokens: 800 },
+      { id: 8, title: "صندوق 8", date: "2027-08-21", labelDate: "21/8/2027", tokens: 900 },
+      { id: 9, title: "صندوق 9", date: "2027-09-21", labelDate: "21/9/2027", tokens: 950 },
+      { id: 10, title: "صندوق 10", date: "2027-10-21", labelDate: "21/10/2027", tokens: 1050 },
+      { id: 11, title: "صندوق 11", date: "2027-11-21", labelDate: "21/11/2027", tokens: 1150 },
+      { id: 12, title: "صندوق 12", date: "2027-12-21", labelDate: "21/12/2027", tokens: 1400 }
+    ];
+    const DIAMOND_COST = 10000;
+    const DIAMOND_MESSAGE = "مرت سنة تانية يا حبيبي ونحنا مع بعض 💙\nسنتين مرقو مع بعض بلمح البصر\nما بعرف اذا رح كون جنبك وانتي عم تفتحي الرسالة هي او كون مسافر\nانا بتمنى كون جنبك بهاد اليوم اكيد ❤️\nكل عام وانتي حبيبي ❤️\nوبهاد الصندوق بما انو انفتح رح قلك شو الجائزة 💙";
+
+    // 3. الشغلات يلي بتحبا هدولا
     const FAVORITES = [
       { icon: "🩵", label: "اللون المفضل", value: "لون السما" },
       { icon: "🍔", label: "الأكلة المفضلة", value: "البرجر" },
       { icon: "☕", label: "المكان المفضل", value: "قهوة دارينا" },
-      { icon: "🎵", label: "الأغنية المفضلة", value: "لماح" },
+      {
+        icon: "🎵",
+        label: "الأغنية المفضلة",
+        value: "لماح",
+        link: "https://youtu.be/OXC9M3mrdmM?si=Iite0XDDadWbeAR8"
+      },
       { icon: "💙", label: "اسمها المفضل", value: "هدولي", fullWidth: true }
     ];
 
-    // 3. بطاقات "افتحيها لمّا :" (لكل بطاقة كلمة سر خاصة بها في pass)
+    // 4. بطاقات "افتحيها لمّا :" (لكل بطاقة كلمة سر خاصة بها في pass)
     const OPEN_WHEN = [
       {
         title: "تكوني كتير مشتاقتيلي",
@@ -586,7 +923,7 @@
       }
     ];
 
-    // 4. قائمة أسماء الأماكن
+    // 5. قائمة أسماء الأماكن
     const PLACES = [
       "فهيم",
       "بشير",
@@ -601,7 +938,7 @@
       "بيغ بايت"
     ];
 
-    // 5. قائمة الملاحظات
+    // 6. قائمة الملاحظات
     const NOTES = [
       {
         date: "أول رسالة بعد أول مشوار",
@@ -613,9 +950,149 @@
       }
     ];
 
+    // 7. قائمة مشاويرنا (كل 10 عناصر في صفحة)
+    const OUTINGS = [
+      {
+        date: "21/12/2026",
+        text: "رح اشتقلك كتير",
+        place: "بشير"
+      },
+      {
+        date: "29/12/2026",
+        text: "قدي بحبك انا 🫂",
+        place: "بشير"
+      }
+    ];
+
+    const OUTINGS_PER_PAGE = 10;
+    let currentOutingsPage = 1;
+
     // =========================================
     //  كود التشغيل (لا داعي لتعديله)
     // =========================================
+    const STORAGE_CLAIMED_KEY = "mi_amor_monthly_boxes_v2";
+    const STORAGE_DIAMOND_KEY = "mi_amor_diamond_opened_v2";
+
+    function getClaimedBoxes() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_CLAIMED_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveClaimedBoxes(list) {
+      localStorage.setItem(STORAGE_CLAIMED_KEY, JSON.stringify(list));
+    }
+
+    function isBoxUnlockedByDate(dateStr) {
+      const unlockTime = new Date(dateStr + "T00:00:00").getTime();
+      return Date.now() >= unlockTime;
+    }
+
+    function getDaysUntil(dateStr) {
+      const unlockTime = new Date(dateStr + "T00:00:00").getTime();
+      const diff = unlockTime - Date.now();
+      return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+    }
+
+    function getTotalTokens(claimedIds) {
+      return TOKEN_BOXES
+        .filter(box => claimedIds.includes(box.id))
+        .reduce((sum, box) => sum + box.tokens, 0);
+    }
+
+    function showChestMessage(text, isDiamondWin = false) {
+      const msgEl = document.getElementById("chestMsg");
+      msgEl.textContent = text;
+      msgEl.style.display = "block";
+      msgEl.classList.toggle("diamond-win", isDiamondWin);
+    }
+
+    function claimBox(boxId) {
+      const box = TOKEN_BOXES.find(b => b.id === boxId);
+      if (!box) return;
+
+      if (!isBoxUnlockedByDate(box.date)) {
+        const daysLeft = getDaysUntil(box.date);
+        showChestMessage(`هاد الصندوق لسا مقفول 🔒 بيفتح بتاريخ ${box.labelDate} (باقي ${daysLeft} يوم).`);
+        return;
+      }
+
+      const claimed = getClaimedBoxes();
+      if (claimed.includes(boxId)) {
+        showChestMessage(`هاد الصندوق مفتوح مسبقاً وأخدتي منه ${box.tokens.toLocaleString("en-US")} توكينز ✅`);
+        return;
+      }
+
+      claimed.push(boxId);
+      saveClaimedBoxes(claimed);
+      renderTokenBoxes();
+      showChestMessage(`مبروك! ربحتي ${box.tokens.toLocaleString("en-US")} توكينز من ${box.title} 🎉`);
+    }
+
+    function openDiamondBox() {
+      const claimed = getClaimedBoxes();
+      const total = getTotalTokens(claimed);
+      if (total < DIAMOND_COST) {
+        const remaining = DIAMOND_COST - total;
+        showChestMessage(`الصندوق الماسي لسا مقفول 🔒 بدك كمان ${remaining.toLocaleString("en-US")} توكينز لتفتحيه! (بيفتح بعد آخر صندوق بـ 21/12/2027)`);
+        return;
+      }
+      localStorage.setItem(STORAGE_DIAMOND_KEY, "true");
+      renderTokenBoxes();
+      showChestMessage(DIAMOND_MESSAGE, true);
+    }
+
+    function renderTokenBoxes() {
+      const claimed = getClaimedBoxes();
+      const total = getTotalTokens(claimed);
+      const pct = Math.min(100, (total / DIAMOND_COST) * 100);
+      const diamondOpened = localStorage.getItem(STORAGE_DIAMOND_KEY) === "true";
+
+      document.getElementById("tokensBalance").textContent =
+        `رصيدك: ${total.toLocaleString("en-US")} / ${DIAMOND_COST.toLocaleString("en-US")}`;
+      document.getElementById("tokensPercent").textContent = `${pct.toFixed(0)}%`;
+      document.getElementById("tokensFill").style.width = `${pct}%`;
+
+      const strip = document.getElementById("boxesStrip");
+      const regularHtml = TOKEN_BOXES.map(box => {
+        const isClaimed = claimed.includes(box.id);
+        const isUnlocked = isBoxUnlockedByDate(box.date);
+        let stateClass = "";
+        let icon = "🎁";
+
+        if (isClaimed) {
+          stateClass = "claimed";
+          icon = "✅";
+        } else if (!isUnlocked) {
+          stateClass = "locked-date";
+          icon = "🔒";
+        }
+
+        return `
+          <button class="chest-btn ${stateClass}" onclick="claimBox(${box.id})">
+            <span class="chest-icon">${icon}</span>
+            <span class="chest-title">${box.title}</span>
+            <span class="chest-date">${box.labelDate}</span>
+            <span class="chest-val">${box.tokens.toLocaleString("en-US")}</span>
+          </button>
+        `;
+      }).join("");
+
+      const isDiamondUnlocked = total >= DIAMOND_COST;
+      const diamondHtml = `
+        <button class="chest-btn diamond ${isDiamondUnlocked ? 'unlocked' : 'locked'}" onclick="openDiamondBox()">
+          <span class="chest-icon">${diamondOpened ? '🎉' : (isDiamondUnlocked ? '💎' : '🔒')}</span>
+          <span class="chest-title">الصندوق الماسي</span>
+          <span class="chest-date">21/12/2027</span>
+          <span class="chest-val">${DIAMOND_COST.toLocaleString("en-US")}</span>
+        </button>
+      `;
+
+      strip.innerHTML = regularHtml + diamondHtml;
+    }
+
     function normalizeDigits(str) {
       return String(str)
         .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
@@ -641,8 +1118,10 @@
     });
 
     function updateCounter() {
-      const start = new Date(START_DATE).getTime();
-      const now = Date.now();
+      const startDateObj = new Date(START_DATE);
+      const start = startDateObj.getTime();
+      const nowObj = new Date();
+      const now = nowObj.getTime();
       const diff = Math.max(0, now - start);
 
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -654,17 +1133,53 @@
       document.getElementById("hours").textContent = String(hours).padStart(2, "0");
       document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
       document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+
+      const currentYear = nowObj.getFullYear();
+      let lastAnniversary = new Date(
+        currentYear,
+        startDateObj.getMonth(),
+        startDateObj.getDate(),
+        startDateObj.getHours(),
+        startDateObj.getMinutes(),
+        startDateObj.getSeconds()
+      );
+      if (now < lastAnniversary.getTime()) {
+        lastAnniversary.setFullYear(currentYear - 1);
+      }
+      const nextAnniversary = new Date(lastAnniversary.getTime());
+      nextAnniversary.setFullYear(lastAnniversary.getFullYear() + 1);
+
+      const totalYearMs = nextAnniversary.getTime() - lastAnniversary.getTime();
+      const elapsedYearMs = Math.max(0, now - lastAnniversary.getTime());
+      const progressPct = Math.min(100, (elapsedYearMs / totalYearMs) * 100);
+      const daysLeft = Math.ceil((nextAnniversary.getTime() - now) / (1000 * 60 * 60 * 24));
+
+      document.getElementById("anniversaryLabel").textContent = `باقي ${daysLeft} يوم للذكرى السنوية (${nextAnniversary.getFullYear()})`;
+      document.getElementById("anniversaryPercent").textContent = `${progressPct.toFixed(1)}%`;
+      document.getElementById("anniversaryFill").style.width = `${progressPct}%`;
     }
 
     function renderFavorites() {
       const container = document.getElementById("favsGrid");
-      container.innerHTML = FAVORITES.map(fav => `
-        <div class="fav-card ${fav.fullWidth ? 'full-width' : ''}">
-          <span class="fav-icon">${fav.icon}</span>
-          <span class="fav-label">${fav.label}</span>
-          <span class="fav-value">${fav.value}</span>
-        </div>
-      `).join("");
+      container.innerHTML = FAVORITES.map(fav => {
+        if (fav.link) {
+          return `
+            <a class="fav-card ${fav.fullWidth ? 'full-width' : ''}" href="${fav.link}" target="_blank" rel="noopener noreferrer">
+              <span class="fav-icon">${fav.icon}</span>
+              <span class="fav-label">${fav.label}</span>
+              <span class="fav-value">${fav.value}</span>
+              <span class="fav-link-hint">▶ اسمعيها هون</span>
+            </a>
+          `;
+        }
+        return `
+          <div class="fav-card ${fav.fullWidth ? 'full-width' : ''}">
+            <span class="fav-icon">${fav.icon}</span>
+            <span class="fav-label">${fav.label}</span>
+            <span class="fav-value">${fav.value}</span>
+          </div>
+        `;
+      }).join("");
     }
 
     function toggleCard(index) {
@@ -707,14 +1222,48 @@
       `).join("");
     }
 
+    function renderOutingsPage(page) {
+      const container = document.getElementById("panelContent");
+      const totalPages = Math.max(1, Math.ceil(OUTINGS.length / OUTINGS_PER_PAGE));
+      currentOutingsPage = Math.min(Math.max(1, page), totalPages);
+
+      const startIndex = (currentOutingsPage - 1) * OUTINGS_PER_PAGE;
+      const pageItems = OUTINGS.slice(startIndex, startIndex + OUTINGS_PER_PAGE);
+
+      container.innerHTML = `
+        <div class="notes-list">
+          ${pageItems.map(item => `
+            <div class="item-card">
+              <span class="item-date">${item.date}</span>
+              <div class="item-text">${item.text}</div>
+              <span class="item-place">📍 ${item.place}</span>
+            </div>
+          `).join("")}
+        </div>
+        <div class="pagination-bar">
+          <button class="page-btn" onclick="changeOutingsPage(-1)" ${currentOutingsPage === 1 ? 'disabled' : ''}>السابق</button>
+          <span class="page-info">صفحة ${currentOutingsPage} من أصل ${totalPages}</span>
+          <button class="page-btn" onclick="changeOutingsPage(1)" ${currentOutingsPage === totalPages ? 'disabled' : ''}>التالي</button>
+        </div>
+      `;
+    }
+
+    function changeOutingsPage(delta) {
+      renderOutingsPage(currentOutingsPage + delta);
+    }
+
     function switchTab(tab) {
       const placesBtn = document.getElementById("tab-places");
       const notesBtn = document.getElementById("tab-notes");
+      const outingsBtn = document.getElementById("tab-outings");
       const container = document.getElementById("panelContent");
+
+      placesBtn.classList.remove("active");
+      notesBtn.classList.remove("active");
+      outingsBtn.classList.remove("active");
 
       if (tab === "places") {
         placesBtn.classList.add("active");
-        notesBtn.classList.remove("active");
         container.innerHTML = `
           <div class="places-grid">
             ${PLACES.map(place => `
@@ -725,9 +1274,8 @@
             `).join("")}
           </div>
         `;
-      } else {
+      } else if (tab === "notes") {
         notesBtn.classList.add("active");
-        placesBtn.classList.remove("active");
         container.innerHTML = `
           <div class="notes-list">
             ${NOTES.map(note => `
@@ -738,14 +1286,19 @@
             `).join("")}
           </div>
         `;
+      } else if (tab === "outings") {
+        outingsBtn.classList.add("active");
+        renderOutingsPage(currentOutingsPage);
       }
     }
 
     document.getElementById("placesCount").textContent = `${PLACES.length} أماكن`;
     document.getElementById("notesCount").textContent = `${NOTES.length} رسائل`;
+    document.getElementById("outingsCount").textContent = `${OUTINGS.length} مشاوير`;
 
     updateCounter();
     setInterval(updateCounter, 1000);
+    renderTokenBoxes();
     renderFavorites();
     renderOpenWhen();
     switchTab("places");
